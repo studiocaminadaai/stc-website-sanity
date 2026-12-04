@@ -336,7 +336,7 @@ export default defineType({
           { title: 'Sanity (Upload directly)', value: 'sanity' },
           { title: 'Vimeo', value: 'vimeo' },
           { title: 'YouTube', value: 'youtube' },
-          { title: 'StC Server (Direct MP4 link)', value: 'external' },
+          { title: 'Own server / Cloudflare (direct MP4 link)', value: 'external' },
         ],
         layout: 'radio',
       },
@@ -358,7 +358,7 @@ export default defineType({
       title: 'External Video URL',
       type: 'url',
       fieldset: 'video',
-      description: 'Paste the Vimeo, YouTube, or StC Server direct link here.',
+      description: 'Paste the Vimeo or YouTube link, or the direct MP4 link (e.g. https://www.noum.studio/NOUM-Videos/name.mp4 for files in the website repo under public/NOUM-Videos/).',
       hidden: ({parent}) => !parent?.videoSource || parent?.videoSource === 'sanity',
     }),
     defineField({
