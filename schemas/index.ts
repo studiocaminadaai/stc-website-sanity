@@ -12,6 +12,7 @@ import effectResource from './effectResource'
 import customSpacing from './customSpacing' 
 import awardOverlay from './awardOverlay'
 import seoObject from './seoObject'
+import {awardItem, pressItem} from './seoCredits'
 
 export const schemaTypes = [
   // Documents
@@ -23,6 +24,8 @@ export const schemaTypes = [
   
   // Objects
   seoObject,
+  awardItem,
+  pressItem,
   mediaItem,
   twoColumnMedia,
   threeColumnMedia,
