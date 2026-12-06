@@ -274,6 +274,14 @@ const createCompanyTextPosFields = (fieldset: string) => {
         fields.push(defineField({ name: `companyTextWidth${bp.key}`, title: `Text Width - ${bp.title}`, type: 'string', fieldset }));
         fields.push(defineField({ name: `companyTextTop${bp.key}`, title: `Text Top Offset - ${bp.title}`, type: 'string', fieldset }));
         fields.push(defineField({ name: `companyTextLeft${bp.key}`, title: `Text Left Offset - ${bp.title}`, type: 'string', fieldset }));
+        fields.push(defineField({
+            name: `companyTextAlign${bp.key}`,
+            title: `Text Alignment - ${bp.title}`,
+            type: 'string',
+            description: 'Alignment of the text inside the text box. Empty uses the Desktop value, and left if that is empty too.',
+            options: { list: [{title: 'Left', value: 'left'}, {title: 'Center', value: 'center'}, {title: 'Right', value: 'right'}], layout: 'radio', direction: 'horizontal' },
+            fieldset
+        }));
         
         // 2. Logo Controls (New!)
         fields.push(defineField({ 
