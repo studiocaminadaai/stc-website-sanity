@@ -1,4 +1,5 @@
 import {getOrderingMenuItem, type StructureBuilder, type StructureResolver} from 'sanity/structure'
+import {IS_MUSICIAN_STUDIO} from './schemas/i18n'
 
 type ProjectFolder = {
   _id: string
@@ -131,4 +132,13 @@ export const structure: StructureResolver = (S, context) =>
       S.documentTypeListItem('siteConfig').title('Site Config'),
       S.documentTypeListItem('fontResource').title('Font Resources'),
       S.documentTypeListItem('effectResource').title('Effect Resources'),
+      // Musician sites only (SANITY_STUDIO_PROFILE=musician)
+      ...(IS_MUSICIAN_STUDIO
+        ? [
+            S.divider(),
+            S.documentTypeListItem('concert').title('Concerts'),
+            S.documentTypeListItem('recording').title('Recordings'),
+            S.documentTypeListItem('lead').title('Collector inbox'),
+          ]
+        : []),
     ])

@@ -1,5 +1,6 @@
 // stc-website-sanity/schemas/project.ts ID 216.1
 import {defineField, defineType} from 'sanity';
+import {withTranslations} from './i18n'
 
 const modeOptions = [
   {title: 'Original Colors', value: 'original'},
@@ -90,11 +91,11 @@ groups: [
       type: 'string',
       validation: (Rule) => Rule.required(),
     }),
-    defineField({
+    ...withTranslations(defineField({
       name: 'name',
       title: 'Project Name',
       type: 'string',
-    }),
+    })),
     defineField({
       name: 'projectLogo',
       title: 'Project Logo',

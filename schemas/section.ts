@@ -4,6 +4,7 @@ import {defineField, defineType, PatchEvent, set, unset, useFormValue, type Fiel
 import {ProjectKeyInput} from './ProjectKeyInput'
 import {SectionRefInput} from './SectionRefInput'
 import {BareObjectField} from './activeSettingsDot'
+import {withTranslations} from './i18n'
 
 const idSortKey = (id?: string) => {
   const raw = String(id || '').trim()
@@ -530,14 +531,14 @@ const mediaTextMotionItem = {
 };
 
 const mediaTextColumnFields = [
-  defineField({
+  ...withTranslations(defineField({
     name: 'content',
     title: 'Text',
     type: 'array',
     of: customBlockEditor,
     fieldset: 'copy',
     description: 'Type for this overlay column. Same editor as Template T.',
-  }),
+  })),
   defineField({
     name: 'motionSteps',
     title: 'Text motion',
@@ -646,13 +647,13 @@ export default defineType({
       components: {input: ProjectKeyInput},
     }),
     
-    defineField({
+    ...withTranslations(defineField({
       name: 'content',
       title: 'Content',
       type: 'array',
       of: customBlockEditor,
       hidden: ({document}: any) => showsMediaText(document),
-    }),
+    })),
 
     defineField({
       name: 'template',
@@ -1115,13 +1116,13 @@ export default defineType({
           }
         },
         fields: [
-          defineField({ 
+          ...withTranslations(defineField({ 
             name: 'text', 
             title: 'Text Content', 
             type: 'string',
             description: 'The text string to display in the marquee.',
             validation: (Rule) => Rule.required()
-          }),
+          })),
           defineField({ 
             name: 'textEffectMode', 
             title: 'Text Effect Mode', 
@@ -1551,7 +1552,7 @@ defineField({
         type: 'object',
         name: 'overlay',
         fields: [
-          defineField({ name: 'text', title: 'Text Content', type: 'array', of: customBlockEditor }),
+          ...withTranslations(defineField({ name: 'text', title: 'Text Content', type: 'array', of: customBlockEditor })),
           defineField({ 
             name: 'position', 
             title: 'Position', 
@@ -1876,9 +1877,9 @@ defineField({
             ]
           }]
         }),
-        defineField({ name: 'column1Text', title: 'Column 1 Text', type: 'array', of: customBlockEditor }), 
-        defineField({ name: 'column2Text', title: 'Column 2 Text', type: 'array', of: customBlockEditor }), 
-        defineField({ name: 'column3Text', title: 'Column 3 Text', type: 'array', of: customBlockEditor })  
+        ...withTranslations(defineField({ name: 'column1Text', title: 'Column 1 Text', type: 'array', of: customBlockEditor })), 
+        ...withTranslations(defineField({ name: 'column2Text', title: 'Column 2 Text', type: 'array', of: customBlockEditor })), 
+        ...withTranslations(defineField({ name: 'column3Text', title: 'Column 3 Text', type: 'array', of: customBlockEditor }))  
       ]
     })
   ],

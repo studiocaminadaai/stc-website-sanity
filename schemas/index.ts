@@ -13,6 +13,7 @@ import customSpacing from './customSpacing'
 import awardOverlay from './awardOverlay'
 import seoObject from './seoObject'
 import {awardItem, pressItem} from './seoCredits'
+import {concert, recording, lead} from './musician'
 
 export const schemaTypes = [
   // Documents
@@ -21,6 +22,10 @@ export const schemaTypes = [
   siteConfig,
   fontResource,
   effectResource,
+  // Musician sites only (hidden in other Studios, see structure.ts)
+  concert,
+  recording,
+  lead,
   
   // Objects
   seoObject,

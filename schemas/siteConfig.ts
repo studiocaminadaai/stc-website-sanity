@@ -1,5 +1,6 @@
 // stc-website-sanity/schemas/siteConfig.ts
 import {defineField, defineType} from 'sanity'
+import {withTranslations, IS_MUSICIAN_STUDIO} from './i18n'
 
 const modeOptions = [
   {title: 'Original Colors', value: 'original'},
@@ -366,15 +367,15 @@ const navigationHintFields = () => {
         defineField({name: 'textColor', title: 'Text Color', type: 'string', description: 'Hex, e.g. #ffffff. Empty = text color of the cookie popup.'}),
         defineField({name: 'arrowColor', title: 'Arrow Color', type: 'string', description: 'Hex. Empty = same as text color.'}),
         defineField({name: 'itemGap', title: 'Gap between the three items', type: 'string', initialValue: '2.5rem', description: 'e.g. 2.5rem, 40px'}),
-        text('scrollAction', 'Scroll: Action', 'Scroll down'),
-        text('scrollMeaning', 'Scroll: Meaning', 'Project depth'),
-        text('nextActionMobile', 'Next: Action (touch devices)', 'Swipe left'),
-        text('nextActionDesktop', 'Next: Action (mouse)', 'Click right'),
-        text('nextMeaning', 'Next: Meaning', 'Next project'),
-        text('prevActionMobile', 'Previous: Action (touch devices)', 'Swipe right'),
-        text('prevActionDesktop', 'Previous: Action (mouse)', 'Click left'),
-        text('prevMeaning', 'Previous: Meaning', 'Previous project'),
-        text('buttonText', 'Button Text', 'Got it'),
+        ...withTranslations(text('scrollAction', 'Scroll: Action', 'Scroll down')),
+        ...withTranslations(text('scrollMeaning', 'Scroll: Meaning', 'Project depth')),
+        ...withTranslations(text('nextActionMobile', 'Next: Action (touch devices)', 'Swipe left')),
+        ...withTranslations(text('nextActionDesktop', 'Next: Action (mouse)', 'Click right')),
+        ...withTranslations(text('nextMeaning', 'Next: Meaning', 'Next project')),
+        ...withTranslations(text('prevActionMobile', 'Previous: Action (touch devices)', 'Swipe right')),
+        ...withTranslations(text('prevActionDesktop', 'Previous: Action (mouse)', 'Click left')),
+        ...withTranslations(text('prevMeaning', 'Previous: Meaning', 'Previous project')),
+        ...withTranslations(text('buttonText', 'Button Text', 'Got it')),
     ];
 };
 
@@ -435,12 +436,14 @@ const cookieConsentFields = () => {
             },
             initialValue: 'fade',
         }),
-        defineField({
+        ...withTranslations(defineField({
             name: 'text',
             title: 'Consent Text',
             type: 'array',
             of: customBlockEditor,
-        }),
+        })),
+        ...withTranslations(defineField({name: 'acceptLabel', title: 'Accept button text', type: 'string', description: 'Empty = "Accept".'})),
+        ...withTranslations(defineField({name: 'declineLabel', title: 'Decline button text', type: 'string', description: 'Empty = "Decline".'})),
         defineField({name: 'enableTextSizeFineTune', title: 'Fine-tune text size per device', type: 'boolean', initialValue: false, description: 'Overrides the size of the consent text (whatever text style is used). Empty fields fall back (small → big → desktop).'}),
         ...breakpoints.map((bp) => defineField({name: `textSize${bp.key}`, title: `Text size - ${bp.title}`, type: 'string', description: 'e.g. 1.5rem', hidden: ({parent}) => !parent?.enableTextSizeFineTune})),
         defineField({
@@ -616,7 +619,9 @@ export default defineType({
   type: 'document',
   fieldsets: [
     {name: 'navConfig', title: 'Project Navigation & Loading', options: {collapsible: true, collapsed: true}},
+    {name: 'siteProfileConfig', title: 'Site Profile, Languages & Search Engines', options: {collapsible: true, collapsed: true}},
     {name: 'identityConfig', title: 'Studio Identity (SEO / AIO)', options: {collapsible: true, collapsed: true}},
+    {name: 'artistConfig', title: 'Artist Identity & Booking (SEO / AIO)', options: {collapsible: true, collapsed: true}, hidden: !IS_MUSICIAN_STUDIO},
     {name: 'oremConfig', title: 'Company Logo Settings', options: {collapsible: true, collapsed: true}},
     {name: 'globalButtonConfig', title: 'Global Button Settings', options: {collapsible: true, collapsed: true}},
     {name: 'companyConfig', title: 'Company Text (+)', options: {collapsible: true, collapsed: true}},
@@ -689,7 +694,7 @@ export default defineType({
       type: 'seoObject',
       fieldset: 'identityConfig',
     }),
-    defineField({
+    ...withTranslations(defineField({
       name: 'studioSummary',
       title: 'Studio Summary (for search and AI)',
       type: 'text',
@@ -697,7 +702,7 @@ export default defineType({
       description: 'A concentrate of the studio: what NOUM does, for whom, and what it won. Plain sentences, 300–1200 characters. Used in JSON-LD (Organization description), the crawler text of the home page and llms.txt. Not shown on the visible site.',
       fieldset: 'identityConfig',
       validation: (Rule) => Rule.max(2000),
-    }),
+    })),
     defineField({
       name: 'disciplines',
       title: 'Disciplines',
@@ -751,6 +756,100 @@ export default defineType({
       ],
     }),
 
+    // --- SITE PROFILE, LANGUAGES, SEARCH ENGINES (shared code; each site sets its own values) ---
+    defineField({
+      name: 'siteProfile',
+      title: 'Site Profile',
+      type: 'string',
+      fieldset: 'siteProfileConfig',
+      options: {list: [{title: 'Studio / company (NOUM, OREM)', value: 'studio'}, {title: 'Musician / artist (one person)', value: 'musician'}], layout: 'radio'},
+      initialValue: 'studio',
+      description: 'Decides the structured data for Google and AI tools: Organization + projects (studio), or Person + concerts + recordings (musician). Empty = studio.',
+    }),
+    defineField({
+      name: 'allowSearchEngines',
+      title: 'Allow search engines',
+      type: 'boolean',
+      fieldset: 'siteProfileConfig',
+      description: 'Off = robots.txt says Disallow and every page carries noindex (use before launch). Empty counts as on. Needs a Retry deployment in Cloudflare.',
+    }),
+    defineField({
+      name: 'languages',
+      title: 'Languages',
+      type: 'array',
+      of: [{type: 'string'}],
+      fieldset: 'siteProfileConfig',
+      options: {list: [{title: 'English', value: 'en'}, {title: 'German', value: 'de'}, {title: 'French', value: 'fr'}, {title: 'Italian', value: 'it'}, {title: 'Spanish', value: 'es'}, {title: 'Chinese (simplified)', value: 'zh'}, {title: 'Romansh', value: 'rm'}]},
+      description: 'First = main language at "/". Others get their own addresses (/de/...), hreflang links and the language button. Empty = English only. Texts need the matching translation fields in the Studio (set by SANITY_STUDIO_LANGUAGES in the site .env).',
+    }),
+    defineField({
+      name: 'countryLanguages',
+      title: 'Default language by country (first visit)',
+      type: 'array',
+      fieldset: 'siteProfileConfig',
+      hidden: ({parent}: any) => !(Array.isArray(parent?.languages) && parent.languages.length > 1),
+      description: 'Visitors from these countries are sent once to this language on their first visit (never search engines, never after they chose a language with the button). Example: CH -> de.',
+      of: [{
+        type: 'object',
+        name: 'countryLanguage',
+        fields: [
+          defineField({name: 'country', title: 'Country (2-letter code)', type: 'string', description: 'e.g. CH'}),
+          defineField({name: 'language', title: 'Language', type: 'string', description: 'e.g. de'}),
+        ],
+        preview: {select: {title: 'country', subtitle: 'language'}},
+      }],
+    }),
+    defineField({
+      name: 'languageButton',
+      title: 'Language Button (bommel)',
+      type: 'object',
+      fieldset: 'siteProfileConfig',
+      hidden: ({parent}: any) => !(Array.isArray(parent?.languages) && parent.languages.length > 1),
+      description: 'Round button bottom right (left of the fullscreen button when that one shows, with the same gap as the play and sound buttons). Look, size and effects come from Global Button Settings → Media Controls (Play & Sound).',
+      fields: [
+        defineField({name: 'isActive', title: 'Show the language button', type: 'boolean', initialValue: true}),
+        defineField({
+          name: 'labels',
+          title: 'Button letters',
+          type: 'array',
+          description: 'Letter shown for each language, e.g. en -> E, de -> D. Empty = first letter of the language code.',
+          of: [{type: 'object', name: 'languageLabel', fields: [
+            defineField({name: 'language', title: 'Language', type: 'string'}),
+            defineField({name: 'label', title: 'Letter(s)', type: 'string'}),
+          ], preview: {select: {title: 'label', subtitle: 'language'}}}],
+        }),
+        defineField({name: 'showTarget', title: 'Show the language you switch TO (instead of the current one)', type: 'boolean', initialValue: true}),
+        defineField({name: 'gapRatio', title: 'Gap between language buttons', type: 'number', description: 'Share of the gap between the play and sound buttons, e.g. 0.75 = three quarters, 0.5 = half. Empty = 0.75. Used when more than 2 languages open as a ring.', validation: (Rule) => Rule.min(0).max(3)}),
+      ],
+    }),
+
+    // --- ARTIST IDENTITY (only for Site Profile = musician; shown only in a musician Studio) ---
+    defineField({name: 'alternateNames', title: 'Other names', type: 'array', of: [{type: 'string'}], options: {layout: 'tags'}, fieldset: 'artistConfig', hidden: !IS_MUSICIAN_STUDIO, description: 'Stage name, spelling variants.'}),
+    defineField({name: 'artistRoles', title: 'Roles', type: 'array', of: [{type: 'string'}], options: {layout: 'tags'}, fieldset: 'artistConfig', hidden: !IS_MUSICIAN_STUDIO, description: 'e.g. Singer, Musician. Becomes jobTitle in JSON-LD.'}),
+    defineField({name: 'voiceType', title: 'Voice type', type: 'string', fieldset: 'artistConfig', hidden: !IS_MUSICIAN_STUDIO, description: 'e.g. Baritone'}),
+    defineField({name: 'genres', title: 'Genres', type: 'array', of: [{type: 'string'}], options: {layout: 'tags'}, fieldset: 'artistConfig', hidden: !IS_MUSICIAN_STUDIO}),
+    defineField({name: 'instruments', title: 'Instruments', type: 'array', of: [{type: 'string'}], options: {layout: 'tags'}, fieldset: 'artistConfig', hidden: !IS_MUSICIAN_STUDIO}),
+    defineField({name: 'portrait', title: 'Portrait (share image)', type: 'image', options: {hotspot: true}, fieldset: 'artistConfig', hidden: !IS_MUSICIAN_STUDIO, description: 'Photo of the artist. Used as image in JSON-LD and, if no other is set, as share image (cut to 1200x630 JPG).'}),
+    defineField({
+      name: 'booking',
+      title: 'Booking contact',
+      type: 'object',
+      fieldset: 'artistConfig',
+      hidden: !IS_MUSICIAN_STUDIO,
+      description: 'Shown first in llms.txt and as contactPoint "booking" in JSON-LD.',
+      fields: [
+        defineField({name: 'email', title: 'Booking email', type: 'string'}),
+        defineField({name: 'phone', title: 'Booking phone', type: 'string'}),
+        defineField({name: 'agentName', title: 'Agent (person)', type: 'string'}),
+        defineField({name: 'agentOrganization', title: 'Agency', type: 'string'}),
+        defineField({name: 'agentEmail', title: 'Agent email', type: 'string'}),
+        defineField({name: 'agentPhone', title: 'Agent phone', type: 'string'}),
+        defineField({name: 'region', title: 'Region covered', type: 'string', description: 'e.g. Switzerland, Europe'}),
+      ],
+    }),
+    defineField({name: 'pressKitUrl', title: 'Press kit (PDF link)', type: 'url', fieldset: 'artistConfig', hidden: !IS_MUSICIAN_STUDIO, description: 'Host the PDF on the site (sites/<site>/public), not in Sanity.'}),
+    defineField({name: 'riderUrl', title: 'Technical rider (PDF link)', type: 'url', fieldset: 'artistConfig', hidden: !IS_MUSICIAN_STUDIO}),
+
     defineField({name: 'overviewLogo', title: 'Overview Logo', type: 'image', fieldset: 'oremConfig'}),
     defineField({name: 'oremModeDesktop', title: 'Mode (Global)', type: 'string', options: { list: modeOptions }, initialValue: 'original', fieldset: 'oremConfig'}),
     defineField({name: 'oremColorDesktop', title: 'Color (Global)', type: 'string', hidden: ({parent}) => !['custom', 'glass', 'liquid'].includes(parent?.oremModeDesktop), fieldset: 'oremConfig'}),
@@ -769,7 +868,7 @@ export default defineType({
     ...createUnifiedButtonFields('mediaBtn', 'Media Controls (Play & Sound)', 'globalButtonConfig', true),
     ...createCarouselArrowFields('globalButtonConfig'),
 
-    defineField({ name: 'companyInfoText', title: 'Company Info Text', type: 'array', of: customBlockEditor, fieldset: 'companyConfig' }),
+    ...withTranslations(defineField({ name: 'companyInfoText', title: 'Company Info Text', type: 'array', of: customBlockEditor, fieldset: 'companyConfig' })),
     defineField({name: 'companyOverlayColor', title: 'Overlay Background Color', type: 'string', fieldset: 'companyConfig'}),
     defineField({name: 'companyOverlayOpacity', title: 'Overlay Background Opacity', type: 'number', initialValue: 1, fieldset: 'companyConfig'}),
     defineField({name: 'companyOverlayMedia', title: 'Overlay Background Media', type: 'mediaItem', options: {collapsible: true, collapsed: true}, fieldset: 'companyConfig'}),

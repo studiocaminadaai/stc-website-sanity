@@ -5,6 +5,7 @@ import {visionTool} from '@sanity/vision'
 import {schemaTypes} from './schemas'
 import {ActiveSettingsField, ActiveSettingsInput} from './schemas/activeSettingsDot'
 import {structure} from './structure'
+import {IS_MUSICIAN_STUDIO} from './schemas/i18n'
 import './studio.css'
 
 // Set by .env.noum / .env.orem via SANITY_ACTIVE_ENV (see package.json scripts).
@@ -30,6 +31,12 @@ export default defineConfig({
     },
   },
     
+  // Concert / Recording / Collector inbox exist only for musician sites: other Studios cannot create them.
+  document: {
+    newDocumentOptions: (prev) =>
+      IS_MUSICIAN_STUDIO ? prev : prev.filter((item) => !['concert', 'recording', 'lead'].includes(item.templateId)),
+  },
+
   schema: {
     types: schemaTypes,
     templates: (previous) => [

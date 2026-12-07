@@ -1,5 +1,6 @@
 // stc-website-sanity/schemas/mediaItem.ts ID 210.1
 import {defineField, defineType} from 'sanity'
+import {withTranslations} from './i18n'
 
 const closed = {collapsible: true, collapsed: true} as const
 
@@ -658,12 +659,12 @@ export default defineType({
       validation: Rule => Rule.min(0).max(1),
       hidden: ({parent}) => !parent?.enableAudio,
     }),
-    defineField({
+    ...withTranslations(defineField({
       name: 'caption',
       title: 'Caption',
       type: 'string',
       fieldset: 'caption',
-    }),
+    })),
     defineField({
       name: 'captionColor',
       title: 'Caption Color',
