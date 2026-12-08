@@ -1008,6 +1008,9 @@ export default defineType({
         }),
         defineField({name: 'textColor', title: 'Text colour', type: 'string', description: 'Hex, e.g. #000000. Empty: black or white, whichever reads better on the background.'}),
         defineField({name: 'autoplaySeconds', title: 'Play: seconds per section', type: 'number', description: 'Default: 6', validation: (Rule) => Rule.min(2).max(60)}),
+        defineField({name: 'recipientLine', title: 'Client line', type: 'string', description: 'Shown bottom left in the presentation and above your own texts. Placeholder {name} (the name given when making the link). Default: For {name}. Write - to hide it.'}),
+        defineField({name: 'closingTitle', title: 'Closing page title', type: 'string', description: 'Last page of every presentation, e.g. Thank you. Leave this and the closing text empty for no closing page.'}),
+        defineField({name: 'closingText', title: 'Closing page text', type: 'text', rows: 4, description: 'Contact lines under the closing title, one per line (e.g. name, email, phone).'}),
         defineField({name: 'emailSubject', title: 'Email subject', type: 'string', description: 'Placeholders: {title} {name}. Default: {title}'}),
         defineField({
           name: 'emailBody',
