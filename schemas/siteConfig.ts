@@ -654,6 +654,7 @@ export default defineType({
     {name: 'filterPosConfig', title: 'Layout & Positioning (Global, Advanced)', options: {collapsible: true, collapsed: true}}, 
     {name: 'cookieConfig', title: 'Cookie Consent', options: {collapsible: true, collapsed: true}},
     {name: 'navHintConfig', title: 'Navigation Hint (first visit)', options: {collapsible: true, collapsed: true}},
+    {name: 'presentationConfig', title: 'Presentation (private client portfolios)', options: {collapsible: true, collapsed: true}},
   ],
   fields: [
     defineField({name: 'title', title: 'Site Title', type: 'string', initialValue: 'Global Settings'}),
@@ -985,6 +986,37 @@ export default defineType({
       description: 'Shown once per browser on the first visit, after the cookie popup is answered. Uses the look of the Cookie Consent popup (background, effect, corners, shadow, button style).',
       options: {collapsible: true, collapsed: true},
       fields: navigationHintFields(),
+    }),
+
+    defineField({
+      name: 'presentation',
+      title: 'Presentation settings',
+      type: 'object',
+      fieldset: 'presentationConfig',
+      description: 'Private client portfolios (workspace at /ws/, client link /s/). Only used on sites where the portfolio is switched on. Empty fields use the default shown.',
+      options: {collapsible: true, collapsed: false},
+      fields: [
+        defineField({name: 'wordmark', title: 'Wordmark on the code screen', type: 'string', description: 'E.g. NOUM®. Empty: the Site Title.'}),
+        defineField({name: 'codePrompt', title: 'Code screen text', type: 'string', description: 'Default: Please enter your access code.'}),
+        defineField({name: 'openButton', title: 'Code screen button', type: 'string', description: 'Default: Open'}),
+        defineField({
+          name: 'textStyle',
+          title: 'Style of client texts',
+          type: 'string',
+          description: 'Texts written in the portfolio builder use this global text style (Global Typography). Default: H2. Paragraphs after the first use Normal.',
+          options: {list: [{title: 'H1', value: 'h1'}, {title: 'H2', value: 'h2'}, {title: 'H3', value: 'h3'}, {title: 'H4', value: 'h4'}, {title: 'H5', value: 'h5'}, {title: 'Normal', value: 'normal'}], layout: 'radio', direction: 'horizontal'},
+        }),
+        defineField({name: 'textColor', title: 'Text colour', type: 'string', description: 'Hex, e.g. #000000. Empty: black or white, whichever reads better on the background.'}),
+        defineField({name: 'autoplaySeconds', title: 'Play: seconds per section', type: 'number', description: 'Default: 6', validation: (Rule) => Rule.min(2).max(60)}),
+        defineField({name: 'emailSubject', title: 'Email subject', type: 'string', description: 'Placeholders: {title} {name}. Default: {title}'}),
+        defineField({
+          name: 'emailBody',
+          title: 'Email text',
+          type: 'text',
+          rows: 8,
+          description: 'Placeholders: {name} {title} {link} {code} {expires}. The email opens in your own mail app; nothing is sent by the website.',
+        }),
+      ],
     }),
 
     defineField({name: 'overviewBackgroundColor', title: 'Overview Background Color', type: 'string', initialValue: '#f5f0e1', fieldset: 'thumbnailOverviewConfig'}),

@@ -646,6 +646,13 @@ export default defineType({
       type: 'string',
       components: {input: ProjectKeyInput},
     }),
+    defineField({
+      name: 'hiddenOnWebsite',
+      title: 'Hidden on website (client portfolios only)',
+      type: 'boolean',
+      description: 'ON: the website skips this section; it can still be picked for a private client portfolio. Not secret: the Sanity content is public, so client-only texts belong in the portfolio builder, not here.',
+      initialValue: false,
+    }),
     
     ...withTranslations(defineField({
       name: 'content',
