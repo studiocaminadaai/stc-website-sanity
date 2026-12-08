@@ -284,6 +284,33 @@ groups: [
       fieldset: 'semanticConfig',
     }),
     defineField({
+      name: 'product',
+      title: 'Product (for sale)',
+      type: 'object',
+      fieldset: 'semanticConfig',
+      description: 'Fill only when this project is an object for sale. The project is then also marked as a Product for Google and AI tools (brand = this site).',
+      fields: [
+        defineField({name: 'forSale', title: 'For sale', type: 'boolean', initialValue: false}),
+        defineField({name: 'material', title: 'Material', type: 'string', description: 'e.g. Spanish shearling'}),
+        defineField({name: 'madeIn', title: 'Made in (country)', type: 'string', description: 'e.g. Italy'}),
+        defineField({name: 'price', title: 'Price', type: 'number', description: 'Leave empty for price on request. Without a price no Offer is written.'}),
+        defineField({name: 'priceCurrency', title: 'Currency', type: 'string', description: '3-letter code, e.g. CHF or EUR', validation: (Rule) => Rule.length(3).uppercase()}),
+        defineField({
+          name: 'availability',
+          title: 'Availability',
+          type: 'string',
+          options: {list: [
+            {title: 'In stock', value: 'InStock'},
+            {title: 'Limited availability', value: 'LimitedAvailability'},
+            {title: 'Made to order', value: 'MadeToOrder'},
+            {title: 'Pre-order', value: 'PreOrder'},
+            {title: 'Sold out', value: 'SoldOut'},
+          ]},
+        }),
+        defineField({name: 'inquiryUrl', title: 'Inquiry / buy link', type: 'url', description: 'Where to buy or inquire, e.g. mailto:we@orem.xyz or a shop page.', validation: (Rule) => Rule.uri({scheme: ['http', 'https', 'mailto']})}),
+      ],
+    }),
+    defineField({
       name: 'seo',
       title: 'SEO / AIO',
       type: 'seoObject',
