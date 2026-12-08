@@ -996,7 +996,9 @@ export default defineType({
       description: 'Private client portfolios (workspace at /ws/, client link /s/). Only used on sites where the portfolio is switched on. Empty fields use the default shown.',
       options: {collapsible: true, collapsed: false},
       fields: [
-        defineField({name: 'wordmark', title: 'Wordmark on the code screen', type: 'string', description: 'E.g. NOUM®. Empty: the Site Title.'}),
+        defineField({name: 'wordmark', title: 'Wordmark', type: 'string', description: 'On the code screen and top left in the presentation, e.g. NOUM®. Empty: the site name.'}),
+        defineField({name: 'showWordmark', title: 'Show the wordmark top left in the presentation', type: 'boolean', initialValue: true, description: 'Off: no wordmark in the presentation (the code screen keeps it). Empty counts as on.'}),
+        defineField({name: 'showCompanyButton', title: 'Show the company (+) button in the presentation', type: 'boolean', initialValue: false, description: 'The website\'s + button top left that opens the company text. Off or empty: hidden in presentations.'}),
         defineField({name: 'codePrompt', title: 'Code screen text', type: 'string', description: 'Default: Please enter your access code.'}),
         defineField({name: 'openButton', title: 'Code screen button', type: 'string', description: 'Default: Open'}),
         defineField({
