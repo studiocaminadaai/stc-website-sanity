@@ -17,6 +17,7 @@ const carouselEnterOptions = [
   {title: 'From top', value: 'from-top'},
   {title: 'From bottom', value: 'from-bottom'},
   {title: 'Swap (pop: old disappears, empty for Move duration, new pops up)', value: 'swap'},
+  {title: 'Fade through (old fades out, then new fades in, never both)', value: 'fade-through'},
 ]
 
 const STILL_OFFSET_BREAKPOINTS = [
@@ -83,6 +84,7 @@ const carouselExitOptions = [
   {title: 'To top', value: 'to-top'},
   {title: 'To bottom', value: 'to-bottom'},
   {title: 'Swap (pop: old disappears, empty for Move duration, new pops up)', value: 'swap'},
+  {title: 'Fade through (old fades out, then new fades in, never both)', value: 'fade-through'},
 ]
 
 const arrowModeOptions = [
